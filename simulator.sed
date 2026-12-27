@@ -867,8 +867,8 @@ s/0:/:1/;t printSignedDecInv
 s/1:/:0/;t printSignedDecInv
 
 :readDec
-/~[0-9]/{
-	s/~[0-9]+ */~/;x;s/.*~([0-9]+).*/\1/;t readDecReady;q 2
+/~[-−]?[0-9]/{
+	s/~[-−]?[0-9]+ */~/;x;s/.*~([-−]?[0-9]+).*/\1/;t readDecReady;q 2
 }
 :readDecTry
 $q 4;n;/^ *$/b readDecTry
